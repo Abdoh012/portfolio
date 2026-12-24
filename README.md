@@ -1,8 +1,8 @@
-# Abdelrahman Mohammed — Portfolio
+# Abdelrahman Mohammed - Portfolio
 
-A modern, responsive personal portfolio built with **React**, **Vite**, and **Tailwind CSS**.
+A modern, responsive personal portfolio built with **Next.js**, **React**, and **Tailwind CSS**.
 
-![Live](https://img.shields.io/badge/live-vercel-000?style=flat-square&logo=vercel) ![React](https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react) ![Vite](https://img.shields.io/badge/Vite-8-646cff?style=flat-square&logo=vite) ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?style=flat-square&logo=tailwindcss) ![EmailJS](https://img.shields.io/badge/EmailJS-white?style=flat-square&logo=maildotru)
+![Live](https://img.shields.io/badge/live-vercel-000?style=flat-square&logo=vercel) ![Next.js](https://img.shields.io/badge/Next.js-16-000?style=flat-square&logo=nextdotjs) ![React](https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react) ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?style=flat-square&logo=tailwindcss) ![EmailJS](https://img.shields.io/badge/EmailJS-white?style=flat-square&logo=maildotru)
 
 ## Live site
 
@@ -10,33 +10,39 @@ A modern, responsive personal portfolio built with **React**, **Vite**, and **Ta
 
 ## Features
 
-- Framer Motion scroll & reveal animations
-- Dark/light theming
-- Sections: Hero, Skills, Projects, Pricing, About, Contact
-- Contact form powered by EmailJS
+- Motion scroll & reveal animations
+- Sections: Hero, About, Skills, Projects, Testimonials, Pricing, Contact
+- Contact and pricing forms powered by EmailJS
 - WhatsApp quick-contact link
 - Fully responsive UI
 
 ## Tech stack
 
-- **React 19** + **Vite 8**
-- **Tailwind CSS v4** with `shadcn`-style components
-- **Framer Motion** for animation
+- **Next.js 16** (App Router, static export) + **React 19**
+- **TypeScript** (strict mode)
+- **Tailwind CSS v4**
+- **Motion** for animation
 - **Font Awesome** icons
-- **EmailJS** for the contact form
+- **EmailJS** for the contact forms
 
 ## Getting started
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-Build for production:
+Build for production (outputs the static site to `out/`):
 
 ```bash
-npm run build
-npm run preview
+pnpm build
 ```
 
-The contact form needs your EmailJS service keys — copy `.env.example` to `.env` and fill in the values.
+Other checks:
+
+```bash
+pnpm lint
+pnpm typecheck
+```
+
+The forms need your EmailJS keys - copy `.env.example` to `.env` and fill in `NEXT_PUBLIC_EMAILJS_SERVICE_ID` and `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY`.
