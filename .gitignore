@@ -19,6 +19,20 @@ dist
 dist-ssr
 *.local
 
+# Agent tooling
+AGENTS.md
+.agents/
+.codex/
+.opencode/
+.impeccable/
+opencode.json
+
+# Design deliverables
+docs/
+
+# Firebase cache
+.firebase/hosting.ZGlzdA.cache
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

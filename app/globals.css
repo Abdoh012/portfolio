@@ -1,0 +1,339 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------
+   1. RAW COLOR SCALES — generation only, never consumed directly
+      by components (Rule R1). Each value is marked exact or generated
+      (Rule R13). Palette source: Design/Abdelrahman-Portfolio-Visual-Identity.md.
+      All three families are brand colors, FIXED across themes (Rule R3).
+------------------------------------------------------------------- */
+@theme static {
+  /* --- scene — slate-blue family (hero scene, nav, dark text, icon well) --- */
+  --color-scene-50: #eaedec; /* generated */
+  --color-scene-100: #e3e7e6; /* generated */
+  --color-scene-200: #d6dcdb; /* generated */
+  --color-scene-300: #b7c1bf; /* exact — surface-nav */
+  --color-scene-400: #8e9da3; /* generated */
+  --color-scene-500: #647887; /* exact — surface-scene */
+  --color-scene-600: #536977; /* generated */
+  --color-scene-700: #435b68; /* generated */
+  --color-scene-800: #324c58; /* exact — action-icon */
+  --color-scene-900: #263640; /* exact — text-primary */
+  --color-scene-950: #172127; /* generated */
+
+  /* --- sage — muted sage/teal family (secondary surfaces, accent, action) --- */
+  --color-sage-50: #ebf0ed; /* generated */
+  --color-sage-100: #d4e0d9; /* exact — action-surface */
+  --color-sage-200: #c6d9d3; /* generated */
+  --color-sage-300: #b7d1cd; /* exact — accent */
+  --color-sage-400: #a3b8b5; /* generated */
+  --color-sage-500: #8e9f9c; /* exact — surface-secondary */
+  --color-sage-600: #6c7876; /* generated */
+  --color-sage-700: #5a6563; /* generated */
+  --color-sage-800: #495250; /* generated */
+  --color-sage-900: #383e3d; /* generated */
+  --color-sage-950: #2f3433; /* generated */
+
+  /* --- mineral — warm editorial family (neutral surfaces, ivory on-scene text) --- */
+  --color-mineral-50: #f0eee6; /* exact — text-on-scene */
+  --color-mineral-100: #ebe9e1; /* generated */
+  --color-mineral-200: #e0ded6; /* generated */
+  --color-mineral-300: #d5d3cc; /* exact — surface-neutral */
+  --color-mineral-400: #a9a8a2; /* generated */
+  --color-mineral-500: #979691; /* generated */
+  --color-mineral-600: #858480; /* generated */
+  --color-mineral-700: #73726e; /* generated */
+  --color-mineral-800: #61605d; /* generated */
+  --color-mineral-900: #4f4f4c; /* generated */
+  --color-mineral-950: #464643; /* generated */
+
+  /* --- supplementary error states — minimal set (Rule R6) --- */
+  --color-error-400: oklch(0.704 0.191 22.216); /* exact — dark destructive */
+  --color-error-500: oklch(0.577 0.245 27.325); /* exact — light destructive */
+}
+
+/* ------------------------------------------------------------------
+   2. FONTS — one alias per role, pointing at the framework variables
+      loaded globally via next/font/google in app/layout.tsx (Rule R10).
+------------------------------------------------------------------- */
+@theme inline {
+  --font-sans: var(--font-space-grotesk);
+  --font-heading: var(--font-barlow-condensed);
+}
+
+/* ------------------------------------------------------------------
+   3. SEMANTIC ALIASES (LIGHT MODE — default)
+      Plain @theme, NOT @theme inline (Rule R4) so the .dark selector
+      can override adaptive aliases at runtime.
+------------------------------------------------------------------- */
+@theme static {
+  /* Core UI */
+  --color-background: var(--color-mineral-300);
+  --color-foreground: var(--color-scene-900);
+  --color-card: var(--color-mineral-50);
+  --color-card-foreground: var(--color-scene-900);
+  --color-popover: var(--color-mineral-50);
+  --color-popover-foreground: var(--color-scene-900);
+  --color-primary: var(--color-scene-900);
+  --color-primary-foreground: var(--color-mineral-50);
+  --color-secondary: var(--color-mineral-200);
+  --color-secondary-foreground: var(--color-scene-900);
+  --color-muted: var(--color-mineral-200);
+  --color-muted-foreground: var(--color-scene-600);
+  --color-accent: var(--color-sage-300);
+  --color-accent-foreground: var(--color-scene-900);
+  --color-destructive: var(--color-error-500);
+  --color-destructive-foreground: var(--color-mineral-50);
+  --color-border: var(--color-mineral-400);
+  --color-input: var(--color-mineral-400);
+  --color-ring: var(--color-scene-500);
+  --color-chart-1: var(--color-sage-300);
+  --color-chart-2: var(--color-scene-500);
+  --color-chart-3: var(--color-sage-500);
+  --color-chart-4: var(--color-scene-700);
+  --color-chart-5: var(--color-mineral-400);
+  --color-sidebar: var(--color-mineral-50);
+  --color-sidebar-foreground: var(--color-scene-900);
+  --color-sidebar-primary: var(--color-scene-900);
+  --color-sidebar-primary-foreground: var(--color-mineral-50);
+  --color-sidebar-accent: var(--color-mineral-200);
+  --color-sidebar-accent-foreground: var(--color-scene-900);
+  --color-sidebar-border: var(--color-mineral-400);
+  --color-sidebar-ring: var(--color-scene-500);
+
+  /* Approved identity roles — fixed brand colors aliased once (Rule R3) */
+  --color-surface-scene: var(--color-scene-500);
+  --color-surface-scene-foreground: var(--color-mineral-50);
+  --color-surface-secondary: var(--color-sage-500);
+  --color-surface-secondary-foreground: var(--color-scene-900);
+  --color-surface-neutral: var(--color-mineral-300);
+  --color-surface-nav: var(--color-scene-300);
+  --color-surface-nav-foreground: var(--color-scene-900);
+  --color-text-primary: var(--color-scene-900);
+  --color-text-on-scene: var(--color-mineral-50);
+  --color-text-muted: var(--color-scene-600);
+  --color-action-surface: var(--color-sage-100);
+  --color-action-surface-foreground: var(--color-scene-900);
+  --color-action-icon: var(--color-scene-800);
+
+  /* Legacy utility compatibility — old class names mapped to new palette */
+  --color-surface-primary: var(--color-scene-500);
+  --color-text-secondary: var(--color-mineral-50);
+  --color-border-soft: var(--color-mineral-300);
+  --background-image-primary-gradient: linear-gradient(
+    90deg,
+    var(--color-scene-500),
+    var(--color-sage-500)
+  );
+}
+
+/* ------------------------------------------------------------------
+   4. DARK MODE — only adaptive aliases are redefined here.
+      Fixed brand colors and identity roles are intentionally not
+      redefined (Rule R3). Structural dark borders are translucent
+      overlays (Rule R9).
+------------------------------------------------------------------- */
+.dark {
+  --color-background: var(--color-scene-950);
+  --color-foreground: var(--color-mineral-50);
+  --color-card: var(--color-scene-900);
+  --color-card-foreground: var(--color-mineral-50);
+  --color-popover: var(--color-scene-900);
+  --color-popover-foreground: var(--color-mineral-50);
+  --color-primary: var(--color-mineral-200);
+  --color-primary-foreground: var(--color-scene-950);
+  --color-secondary: var(--color-scene-800);
+  --color-secondary-foreground: var(--color-mineral-50);
+  --color-muted: var(--color-scene-800);
+  --color-muted-foreground: var(--color-scene-300);
+  --color-destructive: var(--color-error-400);
+  --color-border: oklch(1 0 0 / 10%);
+  --color-input: oklch(1 0 0 / 15%);
+  --color-ring: var(--color-sage-500);
+  --color-chart-1: var(--color-sage-300);
+  --color-chart-2: var(--color-scene-300);
+  --color-chart-3: var(--color-sage-500);
+  --color-chart-4: var(--color-scene-500);
+  --color-chart-5: var(--color-mineral-300);
+  --color-sidebar: var(--color-scene-900);
+  --color-sidebar-foreground: var(--color-mineral-50);
+  --color-sidebar-primary: var(--color-sage-300);
+  --color-sidebar-primary-foreground: var(--color-scene-950);
+  --color-sidebar-accent: var(--color-scene-800);
+  --color-sidebar-accent-foreground: var(--color-mineral-50);
+  --color-sidebar-border: oklch(1 0 0 / 10%);
+  --color-sidebar-ring: var(--color-sage-500);
+}
+
+/* ------------------------------------------------------------------
+   5. THIRD-PARTY COMPONENT BLOCK RE-THEMING (Rule R11)
+      shadcn/ui components consume the semantic tokens above directly.
+      This block maps shadcn's own variable names (used by its inline
+      style APIs) onto those project tokens, plus radius utilities.
+------------------------------------------------------------------- */
+@theme inline {
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root,
+.dark {
+  --radius: 0.625rem; /* exact — existing shadcn radius */
+  --background: var(--color-background);
+  --foreground: var(--color-foreground);
+  --card: var(--color-card);
+  --card-foreground: var(--color-card-foreground);
+  --popover: var(--color-popover);
+  --popover-foreground: var(--color-popover-foreground);
+  --primary: var(--color-primary);
+  --primary-foreground: var(--color-primary-foreground);
+  --secondary: var(--color-secondary);
+  --secondary-foreground: var(--color-secondary-foreground);
+  --muted: var(--color-muted);
+  --muted-foreground: var(--color-muted-foreground);
+  --accent: var(--color-accent);
+  --accent-foreground: var(--color-accent-foreground);
+  --destructive: var(--color-destructive);
+  --border: var(--color-border);
+  --input: var(--color-input);
+  --ring: var(--color-ring);
+  --chart-1: var(--color-chart-1);
+  --chart-2: var(--color-chart-2);
+  --chart-3: var(--color-chart-3);
+  --chart-4: var(--color-chart-4);
+  --chart-5: var(--color-chart-5);
+  --sidebar: var(--color-sidebar);
+  --sidebar-foreground: var(--color-sidebar-foreground);
+  --sidebar-primary: var(--color-sidebar-primary);
+  --sidebar-primary-foreground: var(--color-sidebar-primary-foreground);
+  --sidebar-accent: var(--color-sidebar-accent);
+  --sidebar-accent-foreground: var(--color-sidebar-accent-foreground);
+  --sidebar-border: var(--color-sidebar-border);
+  --sidebar-ring: var(--color-sidebar-ring);
+}
+
+/* ------------------------------------------------------------------
+   6. NATIVE UI THEMING (Rule R12) — scrollbars
+------------------------------------------------------------------- */
+:root {
+  --scrollbar-thumb: var(--background-image-primary-gradient);
+  --scrollbar-thumb-hover: linear-gradient(
+    180deg,
+    var(--color-scene-700),
+    var(--color-sage-600)
+  );
+}
+
+::-webkit-scrollbar {
+  width: 15px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-border-soft);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 10px;
+  transition-duration: 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* ------------------------------------------------------------------
+   7. EXISTING GLOBAL UTILITIES & BASE — preserved for visual parity
+      with the pre-migration site (legacy class names kept as-is).
+------------------------------------------------------------------- */
+:root {
+  --animation-primary-duration: 300ms;
+  --primary-x-padding: 1.5rem;
+  --primary-y-padding: 1rem;
+  --primary-x-margin: 0;
+  --primary-y-margin: 1rem;
+  --section-padding: 5rem;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+.bg-primary-color {
+  background-color: var(--color-surface-primary);
+}
+
+.bg-secondary-color {
+  background-color: var(--color-surface-secondary);
+}
+
+.text-primary-color {
+  color: var(--color-text-primary);
+}
+
+.text-secondary-color {
+  color: var(--color-text-secondary);
+}
+
+.text-primary-gradient {
+  background: var(--background-image-primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.muted-text {
+  color: var(--color-text-muted);
+}
+
+.primary-border {
+  border: 1px solid var(--color-border-soft);
+}
+
+.animation-duration {
+  animation: var(--animation-primary-duration);
+}
+
+.primary-padding {
+  padding: var(--primary-y-padding) var(--primary-x-padding);
+}
+
+.primary-margin {
+  margin: var(--primary-y-margin) var(--primary-x-margin);
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.space-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-padding {
+  padding: var(--section-padding) 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
